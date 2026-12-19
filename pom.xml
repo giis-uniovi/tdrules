@@ -18,15 +18,15 @@
 		<maven.compiler.target>1.8</maven.compiler.target>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-		<surefire.version>3.6.1</surefire.version>
+		<surefire.version>3.7.0</surefire.version>
 		
 		<portable.version>2.4.4</portable.version>
 
 		<visual-assert.version>2.6.2</visual-assert.version>
 
-		<httpclient-version>5.6.5</httpclient-version>
+		<httpclient-version>5.7</httpclient-version>
 		
-		<mockserver.version>9.4.0</mockserver.version>
+		<mockserver.version>9.4.1</mockserver.version>
 
 		<openapi.generator.version>7.28.0</openapi.generator.version>
 		
@@ -57,7 +57,7 @@
 			<dependency>
 				<groupId>com.fasterxml.jackson</groupId>
 				<artifactId>jackson-bom</artifactId>
-				<version>2.23.0</version>
+				<version>2.23.1</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
@@ -187,13 +187,13 @@
 			<dependency>
 				<groupId>org.xerial</groupId>
 				<artifactId>sqlite-jdbc</artifactId>
-				<version>3.54.1.0</version>
+				<version>3.55.0.0</version>
 				<scope>test</scope>
 			</dependency>
 			<dependency>
     			<groupId>com.ing.data</groupId>
     			<artifactId>cassandra-jdbc-wrapper</artifactId>
-    			<version>5.0.5</version>
+    			<version>5.0.6</version>
 				<scope>test</scope>
 			</dependency>
 		</dependencies>
