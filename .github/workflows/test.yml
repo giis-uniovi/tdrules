@@ -37,7 +37,22 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'maven'
+
+      # The setup-java cache has no restore-keys: when a pom changes (e.g. dependabot), all matrix jobs
+      # start with an empty cache and download every dependency at once, getting 429 from Maven Central.
+      # This cache restores the latest one of the year instead; the year in the key resets it yearly to avoid
+      # endless growth. Key prefix and path are the setup-java ones, so branch-snapshots-action can restore it.
+      - name: Get maven cache parameters
+        id: maven-cache
+        run: |
+          echo "path=$HOME/.m2/repository" >> $GITHUB_OUTPUT
+          echo "prefix=setup-java-${RUNNER_OS}-${RUNNER_ARCH,,}-maven-$(date +%Y)-" >> $GITHUB_OUTPUT
+      - name: Maven cache
+        uses: actions/cache@v6.1.0
+        with:
+          path: ${{ steps.maven-cache.outputs.path }}
+          key: ${{ steps.maven-cache.outputs.prefix }}${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ steps.maven-cache.outputs.prefix }}
 
       # Starts the DBMS containers when applicable
       - name: Launch Postgres
