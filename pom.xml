@@ -28,9 +28,9 @@
 		
 		<mockserver.version>9.4.1</mockserver.version>
 
-		<openapi.generator.version>7.28.0</openapi.generator.version>
+		<openapi.generator.version>7.29.0</openapi.generator.version>
 		
-		<spring.boot.version>4.2.0</spring.boot.version>
+		<spring.boot.version>4.2.1</spring.boot.version>
 	</properties>
 
 	<modules>
@@ -193,7 +193,7 @@
 			<dependency>
     			<groupId>com.ing.data</groupId>
     			<artifactId>cassandra-jdbc-wrapper</artifactId>
-    			<version>5.0.6</version>
+    			<version>5.0.7</version>
 				<scope>test</scope>
 			</dependency>
 		</dependencies>
@@ -300,7 +300,7 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-source-plugin</artifactId>
-					<version>3.4.0</version>
+					<version>3.5.0</version>
 					<executions>
 						<execution>
 							<id>attach-sources</id>
